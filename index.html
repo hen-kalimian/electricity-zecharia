@@ -127,6 +127,7 @@ h1 small{display:block;font-size:13px;font-weight:500;color:var(--mute);letter-s
 .bill .amt{color:var(--acc2)}
 .sum{background:linear-gradient(120deg,#FCE6EE,#FBF3EE 60%,#E3F3EC)}
 .month h3{color:var(--acc2)}
+@media (max-width:480px){.acts{flex-wrap:nowrap;gap:6px}.acts .btn{flex:1;min-width:0;font-size:12.5px;padding:8px 4px}}
 </style>
 </head>
 <body>
@@ -292,12 +293,12 @@ function renderHist() {
   const keys = Object.keys(g).sort().reverse();
   let h = '';
   if (!keys.length) h = '<div class="empty">עוד אין קריאות. אחרי השמירה הראשונה יופיע כאן ריכוז לכל חודש.</div>';
-  else h = `<div class="pdfbar"><div class="row center"><button class="btn main" data-act="pdf" data-m="all">PDF של כל החודשים</button><button class="btn soft" data-act="sumcopy" data-m="all">העתקת הרשימה</button><a class="btn wa" target="_blank" rel="noopener" href="${sumLink('all')}">שליחה בוואטסאפ</a></div></div>`;
+  else h = `<div class="pdfbar"><div class="row center acts"><button class="btn main" data-act="pdf" data-m="all">PDF כל החודשים</button><button class="btn soft" data-act="sumcopy" data-m="all">העתקת הרשימה</button><a class="btn wa" target="_blank" rel="noopener" href="${sumLink('all')}">שליחה בוואטסאפ</a></div></div>`;
   for (const k of keys) {
     const list = g[k].sort(billSort);
     const tot = list.reduce((s, b) => s + b.amount, 0), paid = list.filter(b => b.paid).reduce((s, b) => s + b.amount, 0);
     const [y, m] = k.split('-');
-    h += `<div class="month"><div class="mhead"><h3>${MONTHS[+m - 1]} ${y}</h3></div><div class="row" style="margin:6px 0 8px"><button class="btn soft tiny" data-act="pdf" data-m="${k}">PDF של החודש</button><button class="btn soft tiny" data-act="sumcopy" data-m="${k}">העתקת הרשימה</button><a class="btn wa tiny" target="_blank" rel="noopener" href="${sumLink(k)}">שליחה בוואטסאפ</a></div><div class="tot">סה״כ ${money(tot)} ₪ · שולם ${money(paid)} ₪ · פתוח ${money(tot - paid)} ₪</div>
+    h += `<div class="month"><div class="mhead"><h3>${MONTHS[+m - 1]} ${y}</h3></div><div class="row acts" style="margin:6px 0 8px"><button class="btn soft tiny" data-act="pdf" data-m="${k}">PDF החודש</button><button class="btn soft tiny" data-act="sumcopy" data-m="${k}">העתקת הרשימה</button><a class="btn wa tiny" target="_blank" rel="noopener" href="${sumLink(k)}">שליחה בוואטסאפ</a></div><div class="tot">סה״כ ${money(tot)} ₪ · שולם ${money(paid)} ₪ · פתוח ${money(tot - paid)} ₪</div>
       <table class="bills"><tr><th>דירה</th><th>דייר</th><th>תאריך</th><th>קוט״ש</th><th>סכום</th><th></th></tr>
       ${list.map(b => `<tr><td>${esc(bld(b.b) ? bld(b.b).short || '' : '')} ${b.no}</td><td>${esc(b.tenant)}</td><td class="num">${fmtD(b.date)}</td><td class="num">${num(b.kwh)}</td><td class="num"><b>${money(b.amount)} ₪</b></td><td>${b.paid ? '<span class="tag ok">שולם</span>' : `<button class="btn mint tiny" data-act="pay" data-id="${b.id}">✓ שילם</button>`}</td></tr>`).join('')}
       </table></div>`;
