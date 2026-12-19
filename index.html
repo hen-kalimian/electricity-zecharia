@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FDE1EA">
+<title>חשמל פנחס זכריה 17-19</title>
+<style>
+@font-face{font-family:'Rubik';font-weight:300 900;font-display:swap;src:url(fonts/Rubik-800-hebrew.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Rubik';font-weight:300 900;font-display:swap;src:url(fonts/Rubik-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--pink:#FDE1EA;--pink2:#FBC5D6;--fuchsia:#EF406E;--fuchsia2:#D14175;--hl:#B8236B;--mint:#EEF8F3;--mint2:#BFE8D6;--sky:#E6F3FB;--cream:#FEF6F5;--ink:#3A2225;--head:#2B4141;--line:#F3CBD8}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Rubik',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--pink) 0,var(--cream) 260px,#fff 700px);min-height:100vh;font-size:16px;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 90px}
+header{text-align:center;padding:10px 6px 4px;position:relative}
+h1{font-weight:800;font-size:28px;margin:4px 0 2px;color:var(--head);letter-spacing:-.3px}
+h1 span{color:var(--fuchsia)}
+.sub{font-weight:500;color:#7a5560;font-size:14.5px}
+.dots{position:absolute;inset:0;pointer-events:none}
+.dots i{position:absolute;border-radius:50%;opacity:.8}
+.sync{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;padding:3px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);color:#7a5560}
+.sync.ok{color:#2f8a63;border-color:var(--mint2)}
+.sync.err{color:var(--hl);border-color:var(--pink2)}
+.testbar{display:none;margin:12px 0 0;padding:12px 14px;border-radius:18px;background:#fff7d6;border:2px dashed #f2c84b;text-align:center;font-weight:700}
+.test .testbar{display:block}
+.testbar .row{justify-content:center;margin-top:8px}
+.modes{display:flex;justify-content:center;margin:12px 0 4px}
+.tabs{display:flex;gap:6px;margin:14px 0 12px;background:#fff;border-radius:99px;padding:5px;border:1px solid var(--line);position:sticky;top:6px;z-index:5;box-shadow:0 4px 14px rgba(239,64,110,.08)}
+.tabs button{flex:1;border:0;background:none;font:inherit;font-weight:700;font-size:15px;padding:10px 4px;border-radius:99px;color:#7a5560;cursor:pointer}
+.tabs button.on{background:var(--fuchsia);color:#fff}
+.tabs .cnt{display:inline-block;min-width:22px;padding:0 6px;border-radius:99px;background:var(--pink2);color:var(--hl);font-size:13px;margin-inline-start:4px}
+.tabs button.on .cnt{background:#fff}
+.panel{display:none}.panel.on{display:block}
+.datebox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 14px;display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;font-weight:700}
+.bld{margin:20px 0 8px;padding:10px 14px;border-radius:18px;background:linear-gradient(90deg,var(--mint),var(--sky));display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bld h2{margin:0;font-size:20px;font-weight:800;color:var(--head)}
+.bld small{font-weight:600;color:#3f6b5c;font-size:13.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;margin:10px 0;box-shadow:0 3px 12px rgba(184,35,107,.05)}
+.card.done{border-color:var(--mint2)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.name{font-weight:800;font-size:19px;color:var(--head)}
+.apt{display:inline-block;background:var(--pink);color:var(--hl);font-weight:800;border-radius:99px;padding:1px 10px;font-size:14px;margin-inline-end:6px}
+.meta{font-size:13.5px;color:#7a5560;font-weight:500;margin-top:2px}
+.prev{margin:10px 0 6px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prev b{font-size:17px}
+.inrow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.inrow label{flex:1;min-width:130px;font-weight:700;font-size:13.5px;color:#7a5560}
+input,select{font:inherit;font-weight:700;font-size:18px;width:100%;padding:11px 12px;border:2px solid var(--pink2);border-radius:14px;background:#fff;color:var(--ink);outline:none;margin-top:3px}
+input:focus,select:focus{border-color:var(--fuchsia)}
+input[type=date]{font-size:16px;width:auto}
+.calc{margin-top:8px;font-weight:600;font-size:14.5px;color:#5c4048;background:var(--cream);border-radius:12px;padding:8px 10px;display:none}
+.calc.on{display:block}
+.calc.bad{color:var(--hl);background:#fff0f4}
+.calc b{color:var(--fuchsia);font-size:18px}
+.btn{font:inherit;font-weight:700;font-size:15px;border-radius:99px;padding:10px 18px;cursor:pointer;border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn.main{background:linear-gradient(180deg,#F2778F,var(--fuchsia));color:#fff;box-shadow:0 4px 12px rgba(239,64,110,.28)}
+.btn.wa{background:#25D366;color:#fff}
+.btn.soft{background:#fff;color:var(--hl);border:1.5px solid var(--pink2)}
+.btn.mint{background:var(--mint);color:#2f6b52;border:1.5px solid var(--mint2)}
+.btn.tiny{font-size:13px;padding:5px 11px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.center{justify-content:center}
+.save{margin-top:10px;display:flex;justify-content:center}
+.bill{margin-top:12px;border-radius:16px;padding:12px;background:var(--pink);border:1px solid var(--pink2)}
+.bill.paid{background:var(--mint);border-color:var(--mint2)}
+.bill .amt{font-size:26px;font-weight:800;color:var(--hl)}
+.bill.paid .amt{color:#2f6b52}
+.bill .det{font-size:13.5px;font-weight:500;color:#6a4a52;margin:2px 0 8px}
+.bill .row{justify-content:center}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.tag.open{background:#fff;color:var(--hl);border:1px solid var(--pink2)}
+.tag.ok{background:#fff;color:#2f6b52;border:1px solid var(--mint2)}
+.link{background:none;border:0;font:inherit;font-size:13.5px;font-weight:600;color:var(--fuchsia2);text-decoration:underline;cursor:pointer;padding:2px 4px}
+.sum{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;text-align:center;margin:6px 0 12px}
+.sum b{font-size:26px;color:var(--hl)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 5px;text-align:right;border-bottom:1px solid #f6dfe7;vertical-align:middle}
+th{font-size:12.5px;color:#7a5560;font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.month{background:#fff;border:1px solid var(--line);border-radius:22px;padding:12px;margin:12px 0}
+.month h3{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--head)}
+.month .tot{font-size:13.5px;font-weight:600;color:#6a4a52;margin-bottom:6px}
+.empty{text-align:center;color:#8a6a72;font-weight:600;padding:22px 10px;background:#fff;border-radius:20px;border:1px dashed var(--pink2)}
+dialog{border:0;border-radius:24px;padding:0;width:min(440px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(58,34,37,.35)}
+.dlg{padding:18px}
+.dlg h3{margin:0 0 10px;font-size:20px;font-weight:800;color:var(--head);text-align:center}
+.dlg label{display:block;font-weight:700;font-size:14px;color:#7a5560;margin:10px 0 0}
+.dlg .note{font-size:13px;font-weight:500;color:#7a5560;margin-top:3px}
+.dlg .row{margin-top:16px;justify-content:center}
+.toast{visibility:hidden;position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(140%);background:var(--head);color:#fff;font-weight:700;padding:11px 18px;border-radius:99px;transition:.25s;z-index:50;max-width:92vw;text-align:center;font-size:14.5px}
+.toast.on{visibility:visible;transform:translateX(-50%) translateY(0)}
+.foot{text-align:center;margin-top:26px}
+.gate{max-width:420px;margin:80px auto;text-align:center;background:#fff;border-radius:24px;padding:26px;border:1px solid var(--line);font-weight:700}
+@media (max-width:420px){h1{font-size:24px}.name{font-size:17.5px}.bill .amt{font-size:23px}.tabs button{font-size:14px}table.bills th:nth-child(3),table.bills td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header>
+    <div class="dots"><i style="width:14px;height:14px;background:var(--mint2);top:6px;right:8%"></i><i style="width:9px;height:9px;background:var(--pink2);top:46px;left:10%"></i><i style="width:7px;height:7px;background:var(--fuchsia);top:16px;left:22%;opacity:.5"></i></div>
+    <h1>חשמל <span>פנחס זכריה 17-19</span></h1>
+    <div class="sub">חשבון חשמל לכל דייר, לפי ההפרש מהקריאה הקודמת</div>
+    <div class="sync" id="sync">טוען…</div>
+    <div class="testbar">🧪 מצב ניסיון: אפשר לשנות הכל, ושום דבר לא נשמר
+      <div class="row"><button class="btn soft tiny" data-act="testReset">להתחיל את הניסיון מחדש</button><button class="btn main tiny" data-act="testOff">יציאה מהניסיון</button></div>
+    </div>
+    <div class="modes"><button class="btn soft tiny" id="testOn" data-act="testOn">🧪 לנסות בלי לשמור</button></div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="read" class="on">קריאות</button>
+    <button data-tab="due">לגבייה<span class="cnt" id="dueCnt">0</span></button>
+    <button data-tab="hist">ריכוז חודשים</button>
+  </nav>
+
+  <section class="panel on" id="p-read">
+    <div class="datebox">תאריך הקריאה: <input type="date" id="rdate"></div>
+    <div id="units"></div>
+  </section>
+  <section class="panel" id="p-due"><div id="due"></div></section>
+  <section class="panel" id="p-hist"><div id="hist"></div></section>
+
+  <div class="foot row center"><button class="btn soft tiny" data-act="backup">שמירת עותק גיבוי לטלפון</button></div>
+</div>
+
+<dialog id="dlg"><form method="dialog" class="dlg" id="dlgBody"></form></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycby73j5N8CRYNHc9X9ZUnNve5oLGl9xj6miVmDM2ISghkvfbJtDy2NO6It8wKjZ-5LE/exec';
+const KEY = (location.hash.match(/k=([a-z0-9]+)/) || [])[1] || localStorage.getItem('elec_k') || '';
+if (KEY) localStorage.setItem('elec_k', KEY);
+const CACHE = 'elec_state_v1';
+const $ = s => document.querySelector(s);
+let real = null, ver = 0, test = null, busy = false, pending = false;
+const S = () => test || real;
+const isTest = () => !!test;
+
+const MSG = {
+  bank: 'אבקש להעביר לחשבון הבנק',
+  bit: 'אבקש להעביר בביט',
+  free: 'אבקש להעביר בזמנך'
+};
+const MSGNAME = { bank: 'העברה לחשבון הבנק', bit: 'העברה בביט', free: 'בזמנך (בלי לציין איך)' };
+
+/* ---------- עזרים ---------- */
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const fmtD = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return +d + '.' + +m + '.' + y; };
+const num = n => Number(n).toLocaleString('he-IL', { maximumFractionDigits: 2 });
+const money = n => Math.round(n).toLocaleString('he-IL');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 3200); }
+const bld = id => S().buildings.find(b => b.id === id);
+const unitBills = uid_ => S().bills.filter(b => b.unit === uid_).sort((a, b) => a.date.localeCompare(b.date) || a.at - b.at);
+function lastPoint(u) { const bs = unitBills(u.id); const l = bs[bs.length - 1]; return l ? { date: l.date, vals: l.vals, bill: l } : { date: u.base.date, vals: u.base.vals }; }
+function calc(u, vals) {
+  const p = lastPoint(u), b = bld(u.b);
+  const kwh = vals.reduce((s, v, i) => s + (v - p.vals[i]), 0);
+  const rate = S().rate, extra = b.extra || 0;
+  const exact = kwh * rate + extra;
+  return { kwh, rate, extra, exact, amount: Math.round(exact), prev: p };
+}
+function waPhone(p) { p = String(p || '').replace(/\D/g, ''); if (!p) return ''; if (p.startsWith('0')) p = '972' + p.slice(1); return p; }
+function msgText(bill) { const u = S().units.find(x => x.id === bill.unit); const t = (u && u.msg) || 'bank'; return 'היי ' + bill.tenant + ', חשבון החשמל לתקופה האחרונה יצא ' + money(bill.amount) + ' ש״ח, ' + MSG[t]; }
+function waLink(bill) { const u = S().units.find(x => x.id === bill.unit); const ph = waPhone(bill.phone || (u && u.phone)); return 'https://wa.me/' + ph + '?text=' + encodeURIComponent(msgText(bill)); }
+
+/* ---------- שמירה ---------- */
+function setSync(t, cls) { const e = $('#sync'); e.textContent = t; e.className = 'sync ' + (cls || ''); }
+async function load() {
+  if (!KEY) { document.body.innerHTML = '<div class="gate">הקישור חסר את קוד הגישה.<br>יש לפתוח את המחשבון מהקישור המלא ששלחה חן.</div>'; return; }
+  const c = localStorage.getItem(CACHE);
+  if (c) { try { const o = JSON.parse(c); real = o.state; ver = o.ver; render(); } catch (e) {} }
+  try {
+    const r = await (await fetch(API + '?key=' + KEY + '&t=' + Date.now())).json();
+    if (!r.ok) { setSync(r.error === 'key' ? 'קוד הגישה בקישור לא נכון' : 'שגיאה בטעינה', 'err'); return; }
+    if (localStorage.getItem('elec_pending') && real) { pending = true; await push(); return; }
+    real = r.state; ver = r.ver; cacheIt(); render(); setSync('מעודכן ✓', 'ok');
+  } catch (e) { setSync(real ? 'אין חיבור, מוצגים הנתונים האחרונים' : 'אין חיבור לאינטרנט', 'err'); }
+}
+function cacheIt() { localStorage.setItem(CACHE, JSON.stringify({ state: real, ver })); }
+async function push() {
+  if (isTest()) return;
+  cacheIt(); localStorage.setItem('elec_pending', '1');
+  if (busy) { pending = true; return; }
+  busy = true; setSync('שומר…');
+  try {
+    const r = await (await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: KEY, action: 'save', base: ver, state: real }) })).json();
+    if (r.ok) { ver = r.ver; cacheIt(); localStorage.removeItem('elec_pending'); setSync('נשמר ✓', 'ok'); }
+    else if (r.error === 'conflict') { real = r.state; ver = r.ver; cacheIt(); localStorage.removeItem('elec_pending'); render(); setSync('מעודכן ✓', 'ok'); alert('בינתיים עודכנו נתונים מטלפון אחר, והמסך נטען מחדש. כדאי לבדוק שהפעולה האחרונה מופיעה, ואם לא, לעשות אותה שוב.'); }
+    else setSync('לא נשמר, נסו שוב', 'err');
+  } catch (e) { setSync('אין חיבור. יישמר כשהחיבור יחזור', 'err'); setTimeout(() => push(), 15000); }
+  busy = false;
+  if (pending) { pending = false; push(); }
+}
+function commit() { render(); push(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !isTest() && !busy && !localStorage.getItem('elec_pending')) load(); });
+window.addEventListener('online', () => { if (localStorage.getItem('elec_pending')) push(); });
+
+/* ---------- תצוגה ---------- */
+function render() {
+  if (!S()) return;
+  document.body.classList.toggle('test', isTest());
+  $('#testOn').style.display = isTest() ? 'none' : '';
+  renderUnits(); renderDue(); renderHist();
+}
+function billBox(b, small) {
+  const u = S().units.find(x => x.id === b.unit), hasPhone = !!waPhone(b.phone || (u && u.phone));
+  const ext = b.extra ? ' + ' + b.extra + ' חשמל כללי' : '';
+  return `<div class="bill ${b.paid ? 'paid' : ''}">
+    <div class="row" style="justify-content:space-between"><span class="amt">${money(b.amount)} ₪</span>${b.paid ? `<span class="tag ok">שולם ${fmtD(b.paid)}</span>` : '<span class="tag open">טרם שולם</span>'}</div>
+    <div class="det">${(small || !u || u.name !== b.tenant) ? `<b>${esc(b.tenant)}</b> · ` : ''}קריאה ${fmtD(b.date)}: ${b.vals.map(num).join(' + ')} פחות ${b.prevVals.map(num).join(' + ')} = ${num(b.kwh)} קוט״ש × ${b.rate}${ext} = ${num(b.exact)}</div>
+    <div class="row">
+      <a class="btn wa" target="_blank" rel="noopener" href="${waLink(b)}">${hasPhone ? 'שליחה בוואטסאפ' : 'וואטסאפ (לבחור איש קשר)'}</a>
+      <button class="btn soft" data-act="copy" data-id="${b.id}">העתקת ההודעה</button>
+      ${b.paid ? `<button class="link" data-act="unpay" data-id="${b.id}">ביטול סימון התשלום</button>` : `<button class="btn mint" data-act="pay" data-id="${b.id}">✓ שילם</button>`}
+    </div></div>`;
+}
+function renderUnits() {
+  const st = S(); let h = '';
+  for (const b of st.buildings) {
+    h += `<div class="bld"><h2>${esc(b.name)}</h2><small>${b.extra ? '‏+' + b.extra + ' ₪ חשמל כללי לכל דירה' : (b.note || '')}</small></div>`;
+    for (const u of st.units.filter(x => x.b === b.id).sort((a, c) => a.no - c.no)) {
+      const p = lastPoint(u), bs = unitBills(u.id), last = bs[bs.length - 1];
+      const labels = u.meters > 1 ? (u.meterNames || []) : [''];
+      h += `<div class="card ${last && last.paid ? 'done' : ''}" data-unit="${u.id}">
+        <div class="top"><div><span class="apt">${u.no}</span><span class="name">${esc(u.name)}</span>
+          <div class="meta">${u.phone ? esc(u.phone) : 'בלי טלפון'} · ${MSGNAME[u.msg || 'bank']}</div></div>
+          <div class="row" style="justify-content:flex-end"><button class="link" data-act="edit" data-u="${u.id}">פרטים</button><button class="link" data-act="swap" data-u="${u.id}">החלפת דייר</button></div></div>
+        <div class="prev">קריאה קודמת: <b>${p.vals.map(num).join(' + ')}</b> <span class="meta">(${fmtD(p.date)}${u.meters > 1 ? ', ' + labels.map((l, i) => l + ' ' + num(p.vals[i])).join(', ') : ''})</span>
+          ${isTest() ? `<button class="btn soft tiny" data-act="editPrev" data-u="${u.id}">✎ עריכה לניסיון</button>` : ''}</div>
+        <div class="inrow">${labels.map((l, i) => `<label>${u.meters > 1 ? 'מונה ' + esc(l) : 'הקריאה הנוכחית'}<input inputmode="numeric" pattern="[0-9]*" data-in="${u.id}" data-i="${i}" placeholder="${num(p.vals[i])}"></label>`).join('')}</div>
+        <div class="calc" id="calc-${u.id}"></div>
+        <div class="save"><button class="btn main" data-act="save" data-u="${u.id}" disabled>שמירת הקריאה וחישוב</button></div>
+        ${last ? billBox(last) : ''}
+        ${last ? `<div class="row center" style="margin-top:6px"><button class="link" data-act="undo" data-id="${last.id}">מחיקת הקריאה האחרונה (אם הוזנה בטעות)</button></div>` : ''}
+      </div>`;
+    }
+    h += `<div class="row center"><button class="link" data-act="addUnit" data-b="${b.id}">+ הוספת דירה ב${esc(b.name)}</button></div>`;
+  }
+  $('#units').innerHTML = h;
+}
+function renderDue() {
+  const open = S().bills.filter(b => !b.paid).sort((a, b) => a.date.localeCompare(b.date));
+  $('#dueCnt').textContent = open.length;
+  if (!open.length) { $('#due').innerHTML = '<div class="empty">אין חובות פתוחים. כל הדיירים שילמו 🌸</div>'; return; }
+  const tot = open.reduce((s, b) => s + b.amount, 0);
+  $('#due').innerHTML = `<div class="sum">סה״כ פתוח לגבייה<br><b>${money(tot)} ₪</b><div class="meta">${open.length} חשבונות שעוד לא שולמו</div></div>` +
+    open.map(b => { const u = S().units.find(x => x.id === b.unit); return `<div class="card"><div class="name"><span class="apt">${u ? u.no : ''}</span>${esc(b.tenant)} <span class="meta">· ${esc(bld(b.b) ? bld(b.b).name : '')}</span></div>${billBox(b)}</div>`; }).join('');
+}
+function renderHist() {
+  const st = S(), g = {};
+  for (const b of st.bills) { const k = b.date.slice(0, 7); (g[k] = g[k] || []).push(b); }
+  const keys = Object.keys(g).sort().reverse();
+  let h = '';
+  if (!keys.length) h = '<div class="empty">עוד אין קריאות. אחרי השמירה הראשונה יופיע כאן ריכוז לכל חודש.</div>';
+  for (const k of keys) {
+    const list = g[k].sort((a, b) => (a.b + String(a.no).padStart(3, '0')).localeCompare(b.b + String(b.no).padStart(3, '0')));
+    const tot = list.reduce((s, b) => s + b.amount, 0), paid = list.filter(b => b.paid).reduce((s, b) => s + b.amount, 0);
+    const [y, m] = k.split('-');
+    h += `<div class="month"><h3>${MONTHS[+m - 1]} ${y}</h3><div class="tot">סה״כ ${money(tot)} ₪ · שולם ${money(paid)} ₪ · פתוח ${money(tot - paid)} ₪</div>
+      <table class="bills"><tr><th>דירה</th><th>דייר</th><th>תאריך</th><th>קוט״ש</th><th>סכום</th><th></th></tr>
+      ${list.map(b => `<tr><td>${esc(bld(b.b) ? bld(b.b).short || '' : '')} ${b.no}</td><td>${esc(b.tenant)}</td><td class="num">${fmtD(b.date)}</td><td class="num">${num(b.kwh)}</td><td class="num"><b>${money(b.amount)} ₪</b></td><td>${b.paid ? '<span class="tag ok">שולם</span>' : `<button class="btn mint tiny" data-act="pay" data-id="${b.id}">✓ שילם</button>`}</td></tr>`).join('')}
+      </table></div>`;
+  }
+  if (st.changes && st.changes.length) {
+    h += `<div class="month"><h3>החלפות דיירים</h3><table><tr><th>תאריך</th><th>דירה</th><th>יצא/ה</th><th>נכנס/ה</th></tr>${st.changes.slice().reverse().map(c => `<tr><td class="num">${fmtD(c.date)}</td><td>${esc(c.where)}</td><td>${esc(c.oldName)}</td><td>${esc(c.newName)}</td></tr>`).join('')}</table></div>`;
+  }
+  $('#hist').innerHTML = h;
+}
+
+/* ---------- הזנת קריאה ---------- */
+function readVals(id) { return [...document.querySelectorAll(`[data-in="${id}"]`)].map(i => i.value.replace(/[^\d.]/g, '')); }
+function preview(id) {
+  const u = S().units.find(x => x.id === id), raw = readVals(id), box = $('#calc-' + id), btn = document.querySelector(`[data-act=save][data-u="${id}"]`);
+  if (raw.some(v => v === '')) { box.className = 'calc'; btn.disabled = true; return; }
+  const vals = raw.map(Number), c = calc(u, vals);
+  const bad = vals.some((v, i) => v < c.prev.vals[i]);
+  box.className = 'calc on' + (bad ? ' bad' : '');
+  box.innerHTML = bad ? 'הקריאה קטנה מהקריאה הקודמת. כדאי לבדוק את המספר.' :
+    `צריכה: ${num(c.kwh)} קוט״ש · ${num(c.kwh)} × ${c.rate}${c.extra ? ' + ' + c.extra : ''} = ${num(c.exact)}<br>לתשלום: <b>${money(c.amount)} ₪</b>`;
+  btn.disabled = bad;
+}
+function makeBill(u, vals, date, tenant, phone) {
+  const c = calc(u, vals);
+  return { id: uid(), at: Date.now(), unit: u.id, b: u.b, no: u.no, tenant: tenant || u.name, phone: phone ?? u.phone, date, vals, prevVals: c.prev.vals.slice(), prevDate: c.prev.date, kwh: c.kwh, rate: c.rate, extra: c.extra, exact: Math.round(c.exact * 100) / 100, amount: c.amount, paid: '' };
+}
+function saveReading(id) {
+  const u = S().units.find(x => x.id === id), vals = readVals(id).map(Number), date = $('#rdate').value || today();
+  const p = lastPoint(u);
+  if (date < p.date) { alert('תאריך הקריאה מוקדם מהקריאה הקודמת (' + fmtD(p.date) + '). כדאי לבדוק את התאריך למעלה.'); return; }
+  const b = makeBill(u, vals, date);
+  S().bills.push(b); commit();
+  toast(u.name + ': ' + money(b.amount) + ' ₪ נשמר');
+}
+
+/* ---------- חלונות ---------- */
+function dialog(html, onOk) {
+  const f = $('#dlgBody'); f.innerHTML = html + `<div class="row"><button class="btn soft" value="cancel">ביטול</button><button class="btn main" value="ok" id="dlgOk">אישור</button></div>`;
+  const d = $('#dlg'); d.showModal();
+  $('#dlgOk').onclick = e => { e.preventDefault(); if (onOk(f) !== false) d.close(); };
+}
+function unitById(id) { return S().units.find(x => x.id === id); }
+function editUnit(id) {
+  const u = unitById(id);
+  dialog(`<h3>פרטי ${esc(u.name)}</h3>
+    <label>טלפון לוואטסאפ<input name="phone" inputmode="tel" value="${esc(u.phone)}"></label>
+    <label>מה כתוב בסוף ההודעה<select name="msg">${Object.keys(MSG).map(k => `<option value="${k}" ${u.msg === k ? 'selected' : ''}>${MSG[k]}</option>`).join('')}</select></label>
+    <div class="note">שם הדייר משתנה רק דרך "החלפת דייר", כדי שהחשבונות הקודמים יישארו על השם הנכון.</div>`, f => {
+    u.phone = f.phone.value.trim(); u.msg = f.msg.value; commit(); toast('הפרטים עודכנו');
+  });
+}
+function swapTenant(id) {
+  const u = unitById(id), p = lastPoint(u);
+  dialog(`<h3>החלפת דייר בדירה ${u.no}</h3>
+    <div class="note" style="text-align:center">יוצא/ת: <b>${esc(u.name)}</b></div>
+    <label>שם הדייר החדש<input name="name" required></label>
+    <label>טלפון של הדייר החדש<input name="phone" inputmode="tel"></label>
+    <label>תאריך המעבר<input type="date" name="date" value="${today()}"></label>
+    ${(u.meters > 1 ? (u.meterNames || []) : ['']).map((l, i) => `<label>קריאת ${u.meters > 1 ? 'מונה ' + esc(l) : 'המונה'} ביום המעבר<input name="v${i}" inputmode="numeric" placeholder="קודמת: ${num(p.vals[i])}"></label>`).join('')}
+    <div class="note">אם ממלאים את קריאת המונה, נוצר מיד חשבון סגירה לדייר היוצא, והחדש מתחיל לשלם מהקריאה הזו. אפשר גם להשאיר ריק.</div>`, f => {
+    const name = f.name.value.trim(); if (!name) { alert('צריך לכתוב את שם הדייר החדש'); return false; }
+    const n = u.meters || 1, raw = [...Array(n)].map((_, i) => f['v' + i].value.replace(/[^\d.]/g, ''));
+    const date = f.date.value || today();
+    if (raw.every(v => v !== '')) {
+      const vals = raw.map(Number);
+      if (vals.some((v, i) => v < p.vals[i])) { alert('הקריאה קטנה מהקריאה הקודמת. כדאי לבדוק את המספר.'); return false; }
+      if (date < p.date) { alert('התאריך מוקדם מהקריאה הקודמת'); return false; }
+      S().bills.push(makeBill(u, vals, date, u.name, u.phone));
+    } else if (raw.some(v => v !== '')) { alert('צריך למלא את כל המונים, או להשאיר את כולם ריקים'); return false; }
+    S().changes = S().changes || [];
+    S().changes.push({ date, unit: u.id, where: bld(u.b).name + ' ' + u.no, oldName: u.name, oldPhone: u.phone, newName: name, newPhone: f.phone.value.trim() });
+    u.name = name; u.phone = f.phone.value.trim();
+    commit(); toast('הדייר הוחלף: ' + name);
+  });
+}
+function editPrev(id) {
+  const u = unitById(id), p = lastPoint(u), labels = u.meters > 1 ? u.meterNames : [''];
+  dialog(`<h3>עריכת הקריאה הקודמת (ניסיון)</h3>
+    ${labels.map((l, i) => `<label>${u.meters > 1 ? 'מונה ' + esc(l) : 'קריאה קודמת'}<input name="v${i}" inputmode="numeric" value="${p.vals[i]}"></label>`).join('')}
+    <label>תאריך<input type="date" name="date" value="${p.date}"></label>
+    <div class="note">זה רק לניסיון. ביציאה מהניסיון הכל חוזר למספר האמיתי.</div>`, f => {
+    const vals = labels.map((_, i) => Number(f['v' + i].value.replace(/[^\d.]/g, '')));
+    if (p.bill) { p.bill.vals = vals; p.bill.date = f.date.value; recomputeBill(u, p.bill); } else { u.base = { date: f.date.value, vals }; }
+    render();
+  });
+}
+function recomputeBill(u, b) { const kwh = b.vals.reduce((s, v, i) => s + (v - b.prevVals[i]), 0); b.kwh = kwh; b.exact = Math.round((kwh * b.rate + (b.extra || 0)) * 100) / 100; b.amount = Math.round(b.exact); }
+function addUnit(bid) {
+  const b = bld(bid), us = S().units.filter(x => x.b === bid), no = us.length ? Math.max(...us.map(x => x.no)) + 1 : 1, src = us[us.length - 1];
+  dialog(`<h3>דירה חדשה ב${esc(b.name)}</h3>
+    <label>מספר דירה<input name="no" inputmode="numeric" value="${no}"></label>
+    <label>שם הדייר<input name="name"></label>
+    <label>טלפון<input name="phone" inputmode="tel"></label>
+    <label>קריאת מונה התחלתית<input name="v" inputmode="numeric"></label>
+    <label>תאריך הקריאה<input type="date" name="date" value="${today()}"></label>
+    <label>מה כתוב בסוף ההודעה<select name="msg">${Object.keys(MSG).map(k => `<option value="${k}" ${(src && src.msg) === k ? 'selected' : ''}>${MSG[k]}</option>`).join('')}</select></label>`, f => {
+    const v = f.v.value.replace(/[^\d.]/g, ''), name = f.name.value.trim();
+    if (!name || v === '') { alert('צריך שם וקריאת מונה התחלתית'); return false; }
+    S().units.push({ id: uid(), b: bid, no: Number(f.no.value) || no, name, phone: f.phone.value.trim(), meters: 1, msg: f.msg.value, base: { date: f.date.value || today(), vals: [Number(v)] } });
+    commit(); toast('הדירה נוספה');
+  });
+}
+
+/* ---------- לחיצות ---------- */
+document.addEventListener('input', e => { const id = e.target.dataset.in; if (id) preview(id); });
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-act],[data-tab]'); if (!t) return;
+  if (t.dataset.tab) { document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b === t)); document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.tab)); return; }
+  const a = t.dataset.act, bill = t.dataset.id && S().bills.find(b => b.id === t.dataset.id);
+  if (a === 'save') saveReading(t.dataset.u);
+  else if (a === 'pay') { bill.paid = today(); commit(); toast(bill.tenant + ' סומן כמי ששילם'); }
+  else if (a === 'unpay') { if (confirm('לבטל את סימון התשלום של ' + bill.tenant + '?')) { bill.paid = ''; commit(); } }
+  else if (a === 'copy') { const txt = msgText(bill); try { await navigator.clipboard.writeText(txt); } catch (x) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); } toast('ההודעה הועתקה'); }
+  else if (a === 'undo') { if (confirm('למחוק את הקריאה של ' + fmtD(bill.date) + ' (' + money(bill.amount) + ' ₪) של ' + bill.tenant + '?')) { S().bills = S().bills.filter(b => b !== bill); commit(); toast('הקריאה נמחקה'); } }
+  else if (a === 'edit') editUnit(t.dataset.u);
+  else if (a === 'swap') swapTenant(t.dataset.u);
+  else if (a === 'editPrev') editPrev(t.dataset.u);
+  else if (a === 'addUnit') addUnit(t.dataset.b);
+  else if (a === 'testOn') { test = JSON.parse(JSON.stringify(real)); render(); window.scrollTo(0, 0); toast('מצב ניסיון: שום דבר לא נשמר'); }
+  else if (a === 'testReset') { test = JSON.parse(JSON.stringify(real)); render(); toast('הניסיון התחיל מחדש'); }
+  else if (a === 'testOff') { test = null; render(); window.scrollTo(0, 0); toast('חזרה לנתונים האמיתיים'); }
+  else if (a === 'backup') { const blob = new Blob([JSON.stringify(real, null, 1)], { type: 'application/json' }); const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = 'חשמל-גיבוי-' + today() + '.json'; l.click(); }
+});
+$('#rdate').value = today();
+load();
+</script>
+</body>
+</html>
