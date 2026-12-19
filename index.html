@@ -9,7 +9,7 @@
 <style>
 @font-face{font-family:'Rubik';font-weight:300 900;font-display:swap;src:url(fonts/Rubik-800-hebrew.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:'Rubik';font-weight:300 900;font-display:swap;src:url(fonts/Rubik-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--bg:#F7F6F4;--card:#fff;--line:#E7E3E0;--ink:#2B2B2E;--mute:#77716F;--acc:#C8436E;--acc2:#B23A61;--accbg:#FBEFF3;--ok:#2E7D5B;--okbg:#EDF7F1;--okline:#CDE8D9}
+:root{--bg:#FBF7F4;--card:#fff;--line:#EDE4DF;--ink:#2E2A2B;--mute:#7C716E;--acc:#C8436E;--acc2:#B23A61;--accbg:#FBEDF2;--ok:#2E7D5B;--okbg:#EBF6F0;--okline:#C9E6D6;--c-pz:#F7D9E3;--c-gn:#D3EEE2;--c-sh:#D9E9F6}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:'Rubik',system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;font-size:16px;line-height:1.45}
@@ -96,12 +96,43 @@ dialog::backdrop{background:rgba(30,30,30,.35)}
 .foot{text-align:center;margin-top:26px}
 .gate{max-width:420px;margin:80px auto;text-align:center;background:#fff;border-radius:14px;padding:26px;border:1px solid var(--line);font-weight:600}
 @media (max-width:480px){h1{font-size:21px}.tabs button{font-size:14.5px}table.bills th:nth-child(3),table.bills td:nth-child(3){display:none}.entry.multi{flex-direction:column;align-items:stretch}.prev b{font-size:17px}}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pdfbar{display:flex;justify-content:center;margin:0 0 10px}
+#rep{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#2B2B2E;font-family:'Rubik',sans-serif;direction:rtl}
+#rep .rb{padding:28px 40px 10px}
+#rep h1{font-size:24px;margin:0}
+#rep .rsub{font-size:13px;color:#77716F;margin-top:4px}
+#rep h2{font-size:19px;margin:0 0 2px}
+#rep .rtot{font-size:13px;color:#555;margin-bottom:8px}
+#rep table{font-size:12.5px}
+#rep th{font-size:11.5px;background:#F7F6F4}
+#rep th,#rep td{padding:6px 5px;border-bottom:1px solid #E7E3E0}
+#rep .ok{color:#2E7D5B;font-weight:600}
+#rep .open{color:#B23A61;font-weight:600}
+#rep .big{display:flex;gap:24px;margin-top:10px;font-size:13px;color:#555}
+#rep .big b{display:block;font-size:20px;color:#2B2B2E}
+header{background:linear-gradient(120deg,#FCE6EE 0%,#FBF3EE 55%,#E3F3EC 100%);border-radius:20px;padding:18px 18px 16px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.45);left:-30px;top:-40px}
+header h1,header .hdr-side{position:relative;z-index:1}
+h1 small{display:block;font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:3px}
+.tabs{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;border-bottom:1px solid var(--line);top:6px;box-shadow:0 4px 14px rgba(120,80,90,.06)}
+.tabs button{border-radius:10px;border-bottom:0;margin:0;padding:10px 4px}
+.tabs button.on{background:var(--accbg);color:var(--acc2)}
+.card{box-shadow:0 2px 10px rgba(120,80,90,.05)}
+.bld{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;border-inline-start:6px solid var(--bc,#eee);align-items:center}
+.bld[data-b=pz]{--bc:var(--c-pz)}.bld[data-b=gn]{--bc:var(--c-gn)}.bld[data-b=sh]{--bc:var(--c-sh)}
+.card[data-b=pz] .apt{background:var(--c-pz);border-color:var(--c-pz);color:#9C3A5C}
+.card[data-b=gn] .apt{background:var(--c-gn);border-color:var(--c-gn);color:#2F6B52}
+.card[data-b=sh] .apt{background:var(--c-sh);border-color:var(--c-sh);color:#2F5878}
+.bill .amt{color:var(--acc2)}
+.sum{background:linear-gradient(120deg,#FCE6EE,#FBF3EE 60%,#E3F3EC)}
+.month h3{color:var(--acc2)}
 </style>
 </head>
 <body>
 <div class="wrap" id="app">
   <header>
-    <h1>חשמל <span>פנחס זכריה 17-19</span></h1>
+    <h1>חשמל <span>פנחס זכריה 17-19</span><small>חשבונות החשמל של הדיירים, לפי קריאת המונה</small></h1>
     <div class="hdr-side"><span class="sync" id="sync">טוען…</span><button class="btn soft tiny" id="testOn" data-act="testOn">לנסות בלי לשמור</button></div>
   </header>
   <div class="testbar"><span>מצב ניסיון: אפשר לשנות הכל, ושום דבר לא נשמר</span><span class="row"><button class="btn soft tiny" data-act="testReset">להתחיל מחדש</button><button class="btn main tiny" data-act="testOff">יציאה מהניסיון</button></span></div>
@@ -119,9 +150,10 @@ dialog::backdrop{background:rgba(30,30,30,.35)}
   <section class="panel" id="p-due"><div id="due"></div></section>
   <section class="panel" id="p-hist"><div id="hist"></div></section>
 
-  <div class="foot row center"><button class="link" data-act="backup">שמירת עותק גיבוי לטלפון</button></div>
+  
 </div>
 
+<div id="rep"></div>
 <dialog id="dlg"><form method="dialog" class="dlg" id="dlgBody"></form></dialog>
 <div class="toast" id="toast"></div>
 
@@ -161,6 +193,9 @@ function calc(u, vals) {
   const exact = kwh * rate + extra;
   return { kwh, rate, extra, exact, amount: Math.round(exact), prev: p };
 }
+const bOrder = id => S().buildings.findIndex(x => x.id === id);
+const billSort = (a, b) => bOrder(a.b) - bOrder(b.b) || a.no - b.no;
+function vfmt(b, vals) { if (vals.length < 2) return num(vals[0]); const u = S().units.find(x => x.id === b.unit), n = (u && u.meterNames) || []; return vals.map((v, i) => '<bdi>' + esc(n[i] || '') + ' ' + num(v) + '</bdi>').join(' · '); }
 function waPhone(p) { p = String(p || '').replace(/\D/g, ''); if (!p) return ''; if (p.startsWith('0')) p = '972' + p.slice(1); return p; }
 function msgText(bill) { const u = S().units.find(x => x.id === bill.unit); const t = (u && u.msg) || 'bank'; return 'היי ' + bill.tenant + ', חשבון החשמל לתקופה האחרונה יצא ' + money(bill.amount) + ' ש״ח, ' + MSG[t]; }
 function waLink(bill) { const u = S().units.find(x => x.id === bill.unit); const ph = waPhone(bill.phone || (u && u.phone)); return 'https://wa.me/' + ph + '?text=' + encodeURIComponent(msgText(bill)); }
@@ -210,7 +245,7 @@ function billBox(b, small) {
   const who = (small || !u || u.name !== b.tenant) ? esc(b.tenant) + ' · ' : '';
   return `<div class="bill">
     <div class="head"><span class="amt">${money(b.amount)} ₪</span>${b.paid ? `<span class="tag ok">שולם ${fmtD(b.paid)}</span>` : '<span class="tag open">טרם שולם</span>'}</div>
-    <div class="det">${who}${fmtD(b.date)}: ${b.vals.map(num).join(' + ')} פחות ${b.prevVals.map(num).join(' + ')} = ${num(b.kwh)} קוט״ש × ${b.rate}${ext} = ${num(b.exact)}${b.manual ? ' · הסכום עודכן ידנית' : ''}</div>
+    <div class="det">${who}${fmtD(b.date)}: ${vfmt(b, b.vals)} פחות ${vfmt(b, b.prevVals)} = ${num(b.kwh)} קוט״ש × ${b.rate}${ext} = ${num(b.exact)}${b.manual ? ' · הסכום עודכן ידנית' : ''}</div>
     <div class="msg">${esc(msgText(b))}</div>
     <div class="row center">
       <a class="btn wa" target="_blank" rel="noopener" href="${waLink(b)}">${hasPhone ? 'שליחה בוואטסאפ' : 'וואטסאפ (לבחור איש קשר)'}</a>
@@ -223,11 +258,11 @@ function billBox(b, small) {
 function renderUnits() {
   const st = S(); let h = '';
   for (const b of st.buildings) {
-    h += `<div class="bld"><h2>${esc(b.name)}</h2><small>${b.extra ? '‏+' + b.extra + ' ₪ חשמל כללי לכל דירה' : (b.note || '')}</small></div>`;
+    h += `<div class="bld" data-b="${b.id}"><h2>${esc(b.name)}</h2><small>${b.extra ? '‏+' + b.extra + ' ₪ חשמל כללי לכל דירה' : (b.note || '')}</small></div>`;
     for (const u of st.units.filter(x => x.b === b.id).sort((a, c) => a.no - c.no)) {
       const p = lastPoint(u), bs = unitBills(u.id), last = bs[bs.length - 1];
       const labels = u.meters > 1 ? (u.meterNames || []) : [''];
-      h += `<div class="card" data-unit="${u.id}">
+      h += `<div class="card" data-unit="${u.id}" data-b="${u.b}">
         <div class="top"><div class="who"><span class="apt">${u.no}</span><div><div class="name">${esc(u.name)}</div><div class="meta">${u.phone ? esc(u.phone) : 'בלי טלפון'}</div></div></div>
           <button class="more" data-act="manage" data-u="${u.id}">ניהול</button></div>
         <div class="entry${u.meters > 1 ? ' multi' : ''}">
@@ -249,7 +284,7 @@ function renderDue() {
   if (!open.length) { $('#due').innerHTML = '<div class="empty">אין חובות פתוחים. כל הדיירים שילמו.</div>'; return; }
   const tot = open.reduce((s, b) => s + b.amount, 0);
   $('#due').innerHTML = `<div class="sum">סה״כ פתוח לגבייה<b>${money(tot)} ₪</b>${open.length} חשבונות שעוד לא שולמו</div>` +
-    open.map(b => { const u = S().units.find(x => x.id === b.unit); return `<div class="card"><div class="who"><span class="apt">${u ? u.no : ''}</span><div><div class="name">${esc(b.tenant)}</div><div class="meta">${esc(bld(b.b) ? bld(b.b).name : '')}</div></div></div>${billBox(b, true)}</div>`; }).join('');
+    open.map(b => { const u = S().units.find(x => x.id === b.unit); return `<div class="card" data-b="${b.b}"><div class="who"><span class="apt">${u ? u.no : ''}</span><div><div class="name">${esc(b.tenant)}</div><div class="meta">${esc(bld(b.b) ? bld(b.b).name : '')}</div></div></div>${billBox(b, true)}</div>`; }).join('');
 }
 function renderHist() {
   const st = S(), g = {};
@@ -257,11 +292,12 @@ function renderHist() {
   const keys = Object.keys(g).sort().reverse();
   let h = '';
   if (!keys.length) h = '<div class="empty">עוד אין קריאות. אחרי השמירה הראשונה יופיע כאן ריכוז לכל חודש.</div>';
+  else h = `<div class="pdfbar"><div class="row center"><button class="btn main" data-act="pdf" data-m="all">PDF של כל החודשים</button><button class="btn soft" data-act="sumcopy" data-m="all">העתקת הרשימה</button><a class="btn wa" target="_blank" rel="noopener" href="${sumLink('all')}">שליחה בוואטסאפ</a></div></div>`;
   for (const k of keys) {
-    const list = g[k].sort((a, b) => (a.b + String(a.no).padStart(3, '0')).localeCompare(b.b + String(b.no).padStart(3, '0')));
+    const list = g[k].sort(billSort);
     const tot = list.reduce((s, b) => s + b.amount, 0), paid = list.filter(b => b.paid).reduce((s, b) => s + b.amount, 0);
     const [y, m] = k.split('-');
-    h += `<div class="month"><h3>${MONTHS[+m - 1]} ${y}</h3><div class="tot">סה״כ ${money(tot)} ₪ · שולם ${money(paid)} ₪ · פתוח ${money(tot - paid)} ₪</div>
+    h += `<div class="month"><div class="mhead"><h3>${MONTHS[+m - 1]} ${y}</h3></div><div class="row" style="margin:6px 0 8px"><button class="btn soft tiny" data-act="pdf" data-m="${k}">PDF של החודש</button><button class="btn soft tiny" data-act="sumcopy" data-m="${k}">העתקת הרשימה</button><a class="btn wa tiny" target="_blank" rel="noopener" href="${sumLink(k)}">שליחה בוואטסאפ</a></div><div class="tot">סה״כ ${money(tot)} ₪ · שולם ${money(paid)} ₪ · פתוח ${money(tot - paid)} ₪</div>
       <table class="bills"><tr><th>דירה</th><th>דייר</th><th>תאריך</th><th>קוט״ש</th><th>סכום</th><th></th></tr>
       ${list.map(b => `<tr><td>${esc(bld(b.b) ? bld(b.b).short || '' : '')} ${b.no}</td><td>${esc(b.tenant)}</td><td class="num">${fmtD(b.date)}</td><td class="num">${num(b.kwh)}</td><td class="num"><b>${money(b.amount)} ₪</b></td><td>${b.paid ? '<span class="tag ok">שולם</span>' : `<button class="btn mint tiny" data-act="pay" data-id="${b.id}">✓ שילם</button>`}</td></tr>`).join('')}
       </table></div>`;
@@ -383,6 +419,84 @@ function addUnit(bid) {
   });
 }
 
+/* ---------- ריכוז כהודעה ---------- */
+function sumText(which) {
+  const st = S(), g = {};
+  for (const b of st.bills) { const k = b.date.slice(0, 7); (g[k] = g[k] || []).push(b); }
+  const keys = (which === 'all' ? Object.keys(g).sort().reverse() : [which]).filter(k => g[k]);
+  const out = [];
+  for (const k of keys) {
+    const [y, m] = k.split('-'), list = g[k];
+    const tot = list.reduce((s, b) => s + b.amount, 0), paid = list.filter(b => b.paid).reduce((s, b) => s + b.amount, 0);
+    if (out.length) out.push('');
+    out.push('*חשמל · ריכוז ' + MONTHS[+m - 1] + ' ' + y + '*');
+    out.push('סה״כ ' + money(tot) + ' ₪ · שולם ' + money(paid) + ' ₪ · פתוח ' + money(tot - paid) + ' ₪');
+    for (const bd of st.buildings) {
+      const rows = list.filter(b => b.b === bd.id).sort((a, b) => a.no - b.no);
+      if (!rows.length) continue;
+      out.push('', '*' + bd.name + '*');
+      for (const b of rows) out.push(b.no + '. ' + b.tenant + ' · ' + num(b.kwh) + ' קוט״ש · ' + money(b.amount) + ' ₪ · ' + (b.paid ? '✅ שולם' : '⏳ טרם שולם'));
+    }
+  }
+  return out.join('\n');
+}
+const sumLink = which => 'https://wa.me/?text=' + encodeURIComponent(sumText(which));
+
+/* ---------- PDF ---------- */
+function loadLib(src) { return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => no(new Error(src)); document.head.appendChild(sc); }); }
+function monthBlock(k, list) {
+  const [y, m] = k.split('-');
+  list = list.slice().sort(billSort);
+  const tot = list.reduce((s, b) => s + b.amount, 0), paid = list.filter(b => b.paid).reduce((s, b) => s + b.amount, 0);
+  return `<div class="rb"><h2>${MONTHS[+m - 1]} ${y}</h2><div class="rtot">סה״כ ${money(tot)} ₪ · שולם ${money(paid)} ₪ · פתוח ${money(tot - paid)} ₪</div>
+    <table><tr><th>בניין</th><th>דירה</th><th>דייר</th><th>תאריך</th><th>קריאה קודמת</th><th>קריאה נוכחית</th><th>קוט״ש</th><th>סכום</th><th>תשלום</th></tr>
+    ${list.map(b => `<tr><td>${esc(bld(b.b) ? bld(b.b).short || bld(b.b).name : '')}</td><td>${b.no}</td><td>${esc(b.tenant)}</td><td class="num">${fmtD(b.date)}</td><td class="num">${vfmt(b, b.prevVals)}</td><td class="num">${vfmt(b, b.vals)}</td><td class="num">${num(b.kwh)}</td><td class="num"><b>${money(b.amount)} ₪</b></td><td>${b.paid ? `<span class="ok">שולם ${fmtD(b.paid)}</span>` : '<span class="open">טרם שולם</span>'}</td></tr>`).join('')}
+    </table></div>`;
+}
+async function makePdf(which) {
+  toast('מכין PDF…');
+  await Promise.all([loadLib('lib/html2canvas.min.js'), loadLib('lib/jspdf.umd.min.js')]);
+  await document.fonts.ready;
+  const st = S(), g = {};
+  for (const b of st.bills) { const k = b.date.slice(0, 7); (g[k] = g[k] || []).push(b); }
+  const keys = (which === 'all' ? Object.keys(g).sort().reverse() : [which]).filter(k => g[k]);
+  if (!keys.length) { toast('אין נתונים לחודש הזה'); return; }
+  const open = st.bills.filter(b => !b.paid), openSum = open.reduce((s, b) => s + b.amount, 0);
+  const allSum = keys.reduce((s, k) => s + g[k].reduce((a, b) => a + b.amount, 0), 0);
+  const [y, m] = keys[0].split('-');
+  const title = which === 'all' ? 'ריכוז כל החודשים' : 'ריכוז ' + MONTHS[+m - 1] + ' ' + y;
+  const blocks = [`<div class="rb"><h1>חשמל פנחס זכריה 17-19 · ${title}</h1><div class="rsub">הופק ב-${fmtD(today())} · ${st.rate} ₪ לקוט״ש · בפנחס זכריה 17-19 נוספים ${bld('pz') ? bld('pz').extra : 30} ₪ חשמל כללי לכל דירה</div>
+    <div class="big"><div>סה״כ חשבונות${which === 'all' ? '' : ' בחודש'}<b>${money(allSum)} ₪</b></div><div>פתוח לגבייה עכשיו (כל החודשים)<b>${money(openSum)} ₪</b></div><div>חשבונות שלא שולמו<b>${open.length}</b></div></div></div>`]
+    .concat(keys.map(k => monthBlock(k, g[k])));
+  const rep = $('#rep'), { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' }), W = 210, H = 297, M = 8;
+  let yPos = M;
+  for (const html of blocks) {
+    rep.innerHTML = html;
+    const cv = await html2canvas(rep.firstElementChild, { scale: 2, backgroundColor: '#ffffff' });
+    let h = cv.height * W / cv.width;
+    if (yPos + h > H - M && yPos > M) { doc.addPage(); yPos = M; }
+    if (h > H - 2 * M) { // חודש ארוך מעמוד: לפרוס על כמה עמודים
+      const sliceH = Math.floor(cv.width * (H - 2 * M) / W);
+      for (let off = 0; off < cv.height; off += sliceH) {
+        const part = document.createElement('canvas'); part.width = cv.width; part.height = Math.min(sliceH, cv.height - off);
+        part.getContext('2d').drawImage(cv, 0, -off);
+        if (off > 0) { doc.addPage(); yPos = M; }
+        const ph = part.height * W / part.width; doc.addImage(part, 'JPEG', 0, yPos, W, ph); yPos += ph;
+      }
+    } else { doc.addImage(cv, 'JPEG', 0, yPos, W, h); yPos += h; }
+  }
+  rep.innerHTML = '';
+  const name = 'חשמל פנחס זכריה - ' + title + '.pdf';
+  const blob = doc.output('blob'), file = new File([blob], name, { type: 'application/pdf' });
+  window.__lastPdf = { name, size: blob.size, pages: doc.getNumberOfPages() };
+  if (navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) {
+    try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = name; document.body.appendChild(l); l.click(); l.remove();
+  toast('הקובץ ירד למכשיר');
+}
+
 /* ---------- לחיצות ---------- */
 document.addEventListener('input', e => { const id = e.target.dataset.in; if (id) preview(id); });
 document.addEventListener('click', async e => {
@@ -403,6 +517,8 @@ document.addEventListener('click', async e => {
   else if (a === 'testOn') { test = JSON.parse(JSON.stringify(real)); render(); window.scrollTo(0, 0); toast('מצב ניסיון: שום דבר לא נשמר'); }
   else if (a === 'testReset') { test = JSON.parse(JSON.stringify(real)); render(); toast('הניסיון התחיל מחדש'); }
   else if (a === 'testOff') { test = null; render(); window.scrollTo(0, 0); toast('חזרה לנתונים האמיתיים'); }
+  else if (a === 'sumcopy') { const txt = sumText(t.dataset.m); try { await navigator.clipboard.writeText(txt); } catch (x) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); } toast('הרשימה הועתקה, אפשר להדביק בוואטסאפ'); }
+  else if (a === 'pdf') { t.disabled = true; try { await makePdf(t.dataset.m); } catch (x) { alert('לא הצלחתי להכין את הקובץ. כדאי לנסות שוב.'); } t.disabled = false; }
   else if (a === 'backup') { const blob = new Blob([JSON.stringify(real, null, 1)], { type: 'application/json' }); const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = 'חשמל-גיבוי-' + today() + '.json'; l.click(); }
 });
 $('#rdate').value = today();
