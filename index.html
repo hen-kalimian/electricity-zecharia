@@ -9,107 +9,102 @@
 <style>
 @font-face{font-family:'Rubik';font-weight:300 900;font-display:swap;src:url(fonts/Rubik-800-hebrew.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:'Rubik';font-weight:300 900;font-display:swap;src:url(fonts/Rubik-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--pink:#FDE1EA;--pink2:#FBC5D6;--fuchsia:#EF406E;--fuchsia2:#D14175;--hl:#B8236B;--mint:#EEF8F3;--mint2:#BFE8D6;--sky:#E6F3FB;--cream:#FEF6F5;--ink:#3A2225;--head:#2B4141;--line:#F3CBD8}
+:root{--bg:#F7F6F4;--card:#fff;--line:#E7E3E0;--ink:#2B2B2E;--mute:#77716F;--acc:#C8436E;--acc2:#B23A61;--accbg:#FBEFF3;--ok:#2E7D5B;--okbg:#EDF7F1;--okline:#CDE8D9}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:'Rubik',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--pink) 0,var(--cream) 260px,#fff 700px);min-height:100vh;font-size:16px;line-height:1.45}
-.wrap{max-width:760px;margin:0 auto;padding:16px 14px 90px}
-header{text-align:center;padding:10px 6px 4px;position:relative}
-h1{font-weight:800;font-size:28px;margin:4px 0 2px;color:var(--head);letter-spacing:-.3px}
-h1 span{color:var(--fuchsia)}
-.sub{font-weight:500;color:#7a5560;font-size:14.5px}
-.dots{position:absolute;inset:0;pointer-events:none}
-.dots i{position:absolute;border-radius:50%;opacity:.8}
-.sync{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;padding:3px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);color:#7a5560}
-.sync.ok{color:#2f8a63;border-color:var(--mint2)}
-.sync.err{color:var(--hl);border-color:var(--pink2)}
-.testbar{display:none;margin:12px 0 0;padding:12px 14px;border-radius:18px;background:#fff7d6;border:2px dashed #f2c84b;text-align:center;font-weight:700}
-.test .testbar{display:block}
-.testbar .row{justify-content:center;margin-top:8px}
-.modes{display:flex;justify-content:center;margin:12px 0 4px}
-.tabs{display:flex;gap:6px;margin:14px 0 12px;background:#fff;border-radius:99px;padding:5px;border:1px solid var(--line);position:sticky;top:6px;z-index:5;box-shadow:0 4px 14px rgba(239,64,110,.08)}
-.tabs button{flex:1;border:0;background:none;font:inherit;font-weight:700;font-size:15px;padding:10px 4px;border-radius:99px;color:#7a5560;cursor:pointer}
-.tabs button.on{background:var(--fuchsia);color:#fff}
-.tabs .cnt{display:inline-block;min-width:22px;padding:0 6px;border-radius:99px;background:var(--pink2);color:var(--hl);font-size:13px;margin-inline-start:4px}
-.tabs button.on .cnt{background:#fff}
+body{font-family:'Rubik',system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;font-size:16px;line-height:1.45}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 80px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 2px 2px}
+h1{font-weight:800;font-size:24px;margin:0;color:var(--ink);letter-spacing:-.3px}
+h1 span{color:var(--acc)}
+.sync{font-size:13px;font-weight:600;color:var(--mute)}
+.sync.ok{color:var(--ok)}
+.sync.err{color:var(--acc2)}
+.hdr-side{display:flex;align-items:center;gap:12px}
+.testbar{display:none;margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#FFF8E1;border:1px solid #F1D98A;font-weight:600;font-size:14.5px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.test .testbar{display:flex}
+.tabs{display:flex;margin:16px 0 14px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg)}
+.tabs button{flex:1;border:0;background:none;font:inherit;font-weight:600;font-size:15.5px;padding:12px 4px 10px;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:var(--accbg);color:var(--acc2);font-size:12.5px;margin-inline-start:5px}
 .panel{display:none}.panel.on{display:block}
-.datebox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 14px;display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;font-weight:700}
-.bld{margin:20px 0 8px;padding:10px 14px;border-radius:18px;background:linear-gradient(90deg,var(--mint),var(--sky));display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.bld h2{margin:0;font-size:20px;font-weight:800;color:var(--head)}
-.bld small{font-weight:600;color:#3f6b5c;font-size:13.5px}
-.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;margin:10px 0;box-shadow:0 3px 12px rgba(184,35,107,.05)}
-.card.done{border-color:var(--mint2)}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.name{font-weight:800;font-size:19px;color:var(--head)}
-.apt{display:inline-block;background:var(--pink);color:var(--hl);font-weight:800;border-radius:99px;padding:1px 10px;font-size:14px;margin-inline-end:6px}
-.meta{font-size:13.5px;color:#7a5560;font-weight:500;margin-top:2px}
-.prev{margin:10px 0 6px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.prev b{font-size:17px}
-.inrow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
-.inrow label{flex:1;min-width:130px;font-weight:700;font-size:13.5px;color:#7a5560}
-input,select{font:inherit;font-weight:700;font-size:18px;width:100%;padding:11px 12px;border:2px solid var(--pink2);border-radius:14px;background:#fff;color:var(--ink);outline:none;margin-top:3px}
-input:focus,select:focus{border-color:var(--fuchsia)}
-input[type=date]{font-size:16px;width:auto}
-.calc{margin-top:8px;font-weight:600;font-size:14.5px;color:#5c4048;background:var(--cream);border-radius:12px;padding:8px 10px;display:none}
-.calc.on{display:block}
-.calc.bad{color:var(--hl);background:#fff0f4}
-.calc b{color:var(--fuchsia);font-size:18px}
-.btn{font:inherit;font-weight:700;font-size:15px;border-radius:99px;padding:10px 18px;cursor:pointer;border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}
-.btn.main{background:linear-gradient(180deg,#F2778F,var(--fuchsia));color:#fff;box-shadow:0 4px 12px rgba(239,64,110,.28)}
-.btn.wa{background:#25D366;color:#fff}
-.btn.soft{background:#fff;color:var(--hl);border:1.5px solid var(--pink2)}
-.btn.mint{background:var(--mint);color:#2f6b52;border:1.5px solid var(--mint2)}
-.btn.tiny{font-size:13px;padding:5px 11px}
-.btn:disabled{opacity:.45;cursor:default}
+.datebox{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--mute);font-size:14.5px}
+.bld{margin:26px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding:0 2px}
+.bld h2{margin:0;font-size:18px;font-weight:800;color:var(--ink)}
+.bld small{font-weight:500;color:var(--mute);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.apt{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--mute)}
+.name{font-weight:700;font-size:17px;color:var(--ink)}
+.meta{font-size:13px;color:var(--mute);font-weight:400}
+.more{border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:500;color:var(--mute);cursor:pointer;padding:5px 10px;border-radius:8px}
+.more:hover{background:var(--bg)}
+.entry{display:flex;gap:12px;align-items:flex-end;margin-top:10px}
+.prev{flex:1;font-size:13px;color:var(--mute)}
+.prev b{display:block;font-size:18px;color:var(--ink);font-weight:700}
+.inrow{flex:1.4;display:flex;gap:8px}
+.inrow label{flex:1;font-weight:500;font-size:13px;color:var(--mute)}
+input,select,textarea{font:inherit;font-weight:600;font-size:17px;width:100%;padding:10px 12px;border:1px solid #D9D3CF;border-radius:10px;background:#fff;color:var(--ink);outline:none;margin-top:3px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+input[type=date]{font-size:15px;width:auto;padding:7px 10px}
+.calc{margin-top:10px;font-size:14px;color:var(--mute);display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.calc.on{display:flex}
+.calc.bad{color:var(--acc2)}
+.calc b{color:var(--ink);font-size:18px}
+.btn{font:inherit;font-weight:600;font-size:14.5px;border-radius:10px;padding:9px 16px;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn.main{background:var(--acc);color:#fff}
+.btn.main:hover{background:var(--acc2)}
+.btn.wa{background:#1FAF55;color:#fff}
+.btn.soft{background:#fff;color:var(--ink);border-color:#D9D3CF}
+.btn.mint{background:var(--okbg);color:var(--ok);border-color:var(--okline)}
+.btn.tiny{font-size:13px;padding:6px 11px}
+.btn:disabled{opacity:.4;cursor:default}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .center{justify-content:center}
-.save{margin-top:10px;display:flex;justify-content:center}
-.bill{margin-top:12px;border-radius:16px;padding:12px;background:var(--pink);border:1px solid var(--pink2)}
-.bill.paid{background:var(--mint);border-color:var(--mint2)}
-.bill .amt{font-size:26px;font-weight:800;color:var(--hl)}
-.bill.paid .amt{color:#2f6b52}
-.bill .det{font-size:13.5px;font-weight:500;color:#6a4a52;margin:2px 0 8px}
-.bill .row{justify-content:center}
-.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
-.tag.open{background:#fff;color:var(--hl);border:1px solid var(--pink2)}
-.tag.ok{background:#fff;color:#2f6b52;border:1px solid var(--mint2)}
-.link{background:none;border:0;font:inherit;font-size:13.5px;font-weight:600;color:var(--fuchsia2);text-decoration:underline;cursor:pointer;padding:2px 4px}
-.sum{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;text-align:center;margin:6px 0 12px}
-.sum b{font-size:26px;color:var(--hl)}
+.bill{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.bill .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bill .amt{font-size:22px;font-weight:800;color:var(--ink)}
+.bill .det{font-size:12.5px;color:var(--mute);margin:3px 0 8px}
+.msg{background:var(--bg);border-radius:10px;padding:9px 12px;font-size:14.5px;color:var(--ink);margin-bottom:10px;border-inline-start:3px solid var(--acc)}
+.tag{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:600}
+.tag.open{background:var(--accbg);color:var(--acc2)}
+.tag.ok{background:var(--okbg);color:var(--ok)}
+.link{background:none;border:0;font:inherit;font-size:13px;font-weight:500;color:var(--mute);text-decoration:underline;cursor:pointer;padding:2px 4px}
+.links{margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;margin:0 0 12px;color:var(--mute);font-size:14px}
+.sum b{display:block;font-size:26px;color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:7px 5px;text-align:right;border-bottom:1px solid #f6dfe7;vertical-align:middle}
-th{font-size:12.5px;color:#7a5560;font-weight:700}
+th,td{padding:8px 5px;text-align:right;border-bottom:1px solid #EFEBE8;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;color:var(--mute);font-weight:600}
 td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.month{background:#fff;border:1px solid var(--line);border-radius:22px;padding:12px;margin:12px 0}
-.month h3{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--head)}
-.month .tot{font-size:13.5px;font-weight:600;color:#6a4a52;margin-bottom:6px}
-.empty{text-align:center;color:#8a6a72;font-weight:600;padding:22px 10px;background:#fff;border-radius:20px;border:1px dashed var(--pink2)}
-dialog{border:0;border-radius:24px;padding:0;width:min(440px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
-dialog::backdrop{background:rgba(58,34,37,.35)}
+.month{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.month h3{margin:0 0 2px;font-size:17px;font-weight:800}
+.month .tot{font-size:13px;color:var(--mute);margin-bottom:6px}
+.empty{text-align:center;color:var(--mute);padding:26px 10px;background:var(--card);border-radius:14px;border:1px dashed var(--line)}
+dialog{border:0;border-radius:16px;padding:0;width:min(420px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.2)}
+dialog::backdrop{background:rgba(30,30,30,.35)}
 .dlg{padding:18px}
-.dlg h3{margin:0 0 10px;font-size:20px;font-weight:800;color:var(--head);text-align:center}
-.dlg label{display:block;font-weight:700;font-size:14px;color:#7a5560;margin:10px 0 0}
-.dlg .note{font-size:13px;font-weight:500;color:#7a5560;margin-top:3px}
+.dlg h3{margin:0 0 8px;font-size:18px;font-weight:800;text-align:center}
+.dlg label{display:block;font-weight:500;font-size:13.5px;color:var(--mute);margin:10px 0 0}
+.dlg .note{font-size:12.5px;color:var(--mute);margin-top:4px}
 .dlg .row{margin-top:16px;justify-content:center}
-.toast{visibility:hidden;position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(140%);background:var(--head);color:#fff;font-weight:700;padding:11px 18px;border-radius:99px;transition:.25s;z-index:50;max-width:92vw;text-align:center;font-size:14.5px}
+.dlg .choice{display:flex;width:100%;margin-top:8px}
+.toast{visibility:hidden;position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(140%);background:#2B2B2E;color:#fff;font-weight:600;padding:10px 18px;border-radius:10px;transition:.25s;z-index:50;max-width:92vw;text-align:center;font-size:14.5px}
 .toast.on{visibility:visible;transform:translateX(-50%) translateY(0)}
 .foot{text-align:center;margin-top:26px}
-.gate{max-width:420px;margin:80px auto;text-align:center;background:#fff;border-radius:24px;padding:26px;border:1px solid var(--line);font-weight:700}
-@media (max-width:420px){h1{font-size:24px}.name{font-size:17.5px}.bill .amt{font-size:23px}.tabs button{font-size:14px}table.bills th:nth-child(3),table.bills td:nth-child(3){display:none}}
+.gate{max-width:420px;margin:80px auto;text-align:center;background:#fff;border-radius:14px;padding:26px;border:1px solid var(--line);font-weight:600}
+@media (max-width:480px){h1{font-size:21px}.tabs button{font-size:14.5px}table.bills th:nth-child(3),table.bills td:nth-child(3){display:none}.entry.multi{flex-direction:column;align-items:stretch}.prev b{font-size:17px}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app">
   <header>
-    <div class="dots"><i style="width:14px;height:14px;background:var(--mint2);top:6px;right:8%"></i><i style="width:9px;height:9px;background:var(--pink2);top:46px;left:10%"></i><i style="width:7px;height:7px;background:var(--fuchsia);top:16px;left:22%;opacity:.5"></i></div>
     <h1>חשמל <span>פנחס זכריה 17-19</span></h1>
-    <div class="sub">חשבון חשמל לכל דייר, לפי ההפרש מהקריאה הקודמת</div>
-    <div class="sync" id="sync">טוען…</div>
-    <div class="testbar">🧪 מצב ניסיון: אפשר לשנות הכל, ושום דבר לא נשמר
-      <div class="row"><button class="btn soft tiny" data-act="testReset">להתחיל את הניסיון מחדש</button><button class="btn main tiny" data-act="testOff">יציאה מהניסיון</button></div>
-    </div>
-    <div class="modes"><button class="btn soft tiny" id="testOn" data-act="testOn">🧪 לנסות בלי לשמור</button></div>
+    <div class="hdr-side"><span class="sync" id="sync">טוען…</span><button class="btn soft tiny" id="testOn" data-act="testOn">לנסות בלי לשמור</button></div>
   </header>
+  <div class="testbar"><span>מצב ניסיון: אפשר לשנות הכל, ושום דבר לא נשמר</span><span class="row"><button class="btn soft tiny" data-act="testReset">להתחיל מחדש</button><button class="btn main tiny" data-act="testOff">יציאה מהניסיון</button></span></div>
 
   <nav class="tabs">
     <button data-tab="read" class="on">קריאות</button>
@@ -118,13 +113,13 @@ dialog::backdrop{background:rgba(58,34,37,.35)}
   </nav>
 
   <section class="panel on" id="p-read">
-    <div class="datebox">תאריך הקריאה: <input type="date" id="rdate"></div>
+    <div class="datebox">תאריך הקריאה <input type="date" id="rdate"></div>
     <div id="units"></div>
   </section>
   <section class="panel" id="p-due"><div id="due"></div></section>
   <section class="panel" id="p-hist"><div id="hist"></div></section>
 
-  <div class="foot row center"><button class="btn soft tiny" data-act="backup">שמירת עותק גיבוי לטלפון</button></div>
+  <div class="foot row center"><button class="link" data-act="backup">שמירת עותק גיבוי לטלפון</button></div>
 </div>
 
 <dialog id="dlg"><form method="dialog" class="dlg" id="dlgBody"></form></dialog>
@@ -211,15 +206,19 @@ function render() {
 }
 function billBox(b, small) {
   const u = S().units.find(x => x.id === b.unit), hasPhone = !!waPhone(b.phone || (u && u.phone));
-  const ext = b.extra ? ' + ' + b.extra + ' חשמל כללי' : '';
-  return `<div class="bill ${b.paid ? 'paid' : ''}">
-    <div class="row" style="justify-content:space-between"><span class="amt">${money(b.amount)} ₪</span>${b.paid ? `<span class="tag ok">שולם ${fmtD(b.paid)}</span>` : '<span class="tag open">טרם שולם</span>'}</div>
-    <div class="det">${(small || !u || u.name !== b.tenant) ? `<b>${esc(b.tenant)}</b> · ` : ''}קריאה ${fmtD(b.date)}: ${b.vals.map(num).join(' + ')} פחות ${b.prevVals.map(num).join(' + ')} = ${num(b.kwh)} קוט״ש × ${b.rate}${ext} = ${num(b.exact)}</div>
-    <div class="row">
+  const ext = b.extra ? ' + ' + b.extra : '';
+  const who = (small || !u || u.name !== b.tenant) ? esc(b.tenant) + ' · ' : '';
+  return `<div class="bill">
+    <div class="head"><span class="amt">${money(b.amount)} ₪</span>${b.paid ? `<span class="tag ok">שולם ${fmtD(b.paid)}</span>` : '<span class="tag open">טרם שולם</span>'}</div>
+    <div class="det">${who}${fmtD(b.date)}: ${b.vals.map(num).join(' + ')} פחות ${b.prevVals.map(num).join(' + ')} = ${num(b.kwh)} קוט״ש × ${b.rate}${ext} = ${num(b.exact)}${b.manual ? ' · הסכום עודכן ידנית' : ''}</div>
+    <div class="msg">${esc(msgText(b))}</div>
+    <div class="row center">
       <a class="btn wa" target="_blank" rel="noopener" href="${waLink(b)}">${hasPhone ? 'שליחה בוואטסאפ' : 'וואטסאפ (לבחור איש קשר)'}</a>
       <button class="btn soft" data-act="copy" data-id="${b.id}">העתקת ההודעה</button>
-      ${b.paid ? `<button class="link" data-act="unpay" data-id="${b.id}">ביטול סימון התשלום</button>` : `<button class="btn mint" data-act="pay" data-id="${b.id}">✓ שילם</button>`}
-    </div></div>`;
+      ${b.paid ? '' : `<button class="btn mint" data-act="pay" data-id="${b.id}">✓ שילם</button>`}
+    </div>
+    <div class="links"><button class="link" data-act="amt" data-id="${b.id}">עריכת הסכום</button>${b.paid ? `<button class="link" data-act="unpay" data-id="${b.id}">ביטול סימון התשלום</button>` : ''}${small ? '' : `<button class="link" data-act="undo" data-id="${b.id}">מחיקת הקריאה</button>`}</div>
+  </div>`;
 }
 function renderUnits() {
   const st = S(); let h = '';
@@ -228,30 +227,29 @@ function renderUnits() {
     for (const u of st.units.filter(x => x.b === b.id).sort((a, c) => a.no - c.no)) {
       const p = lastPoint(u), bs = unitBills(u.id), last = bs[bs.length - 1];
       const labels = u.meters > 1 ? (u.meterNames || []) : [''];
-      h += `<div class="card ${last && last.paid ? 'done' : ''}" data-unit="${u.id}">
-        <div class="top"><div><span class="apt">${u.no}</span><span class="name">${esc(u.name)}</span>
-          <div class="meta">${u.phone ? esc(u.phone) : 'בלי טלפון'} · ${MSGNAME[u.msg || 'bank']}</div></div>
-          <div class="row" style="justify-content:flex-end"><button class="link" data-act="edit" data-u="${u.id}">פרטים</button><button class="link" data-act="swap" data-u="${u.id}">החלפת דייר</button></div></div>
-        <div class="prev">קריאה קודמת: <b>${p.vals.map(num).join(' + ')}</b> <span class="meta">(${fmtD(p.date)}${u.meters > 1 ? ', ' + labels.map((l, i) => l + ' ' + num(p.vals[i])).join(', ') : ''})</span>
-          ${isTest() ? `<button class="btn soft tiny" data-act="editPrev" data-u="${u.id}">✎ עריכה לניסיון</button>` : ''}</div>
-        <div class="inrow">${labels.map((l, i) => `<label>${u.meters > 1 ? 'מונה ' + esc(l) : 'הקריאה הנוכחית'}<input inputmode="numeric" pattern="[0-9]*" data-in="${u.id}" data-i="${i}" placeholder="המספר שבמונה עכשיו"></label>`).join('')}</div>
-        <div class="calc" id="calc-${u.id}"></div>
-        <div class="save"><button class="btn main" data-act="save" data-u="${u.id}" disabled>שמירת הקריאה וחישוב</button></div>
+      h += `<div class="card" data-unit="${u.id}">
+        <div class="top"><div class="who"><span class="apt">${u.no}</span><div><div class="name">${esc(u.name)}</div><div class="meta">${u.phone ? esc(u.phone) : 'בלי טלפון'}</div></div></div>
+          <button class="more" data-act="manage" data-u="${u.id}">ניהול</button></div>
+        <div class="entry${u.meters > 1 ? ' multi' : ''}">
+          <div class="prev">קריאה קודמת (${fmtD(p.date)})<b>${u.meters > 1 ? labels.map((l, i) => num(p.vals[i]) + ' <span class="meta">' + esc(l) + '</span>').join(' · ') : num(p.vals[0])}</b>
+            ${isTest() ? `<button class="link" data-act="editPrev" data-u="${u.id}">עריכה לניסיון</button>` : ''}</div>
+          <div class="inrow">${labels.map((l, i) => `<label>${u.meters > 1 ? 'מונה ' + esc(l) : 'הקריאה הנוכחית'}<input inputmode="numeric" pattern="[0-9]*" data-in="${u.id}" data-i="${i}" placeholder="המספר במונה"></label>`).join('')}</div>
+        </div>
+        <div class="calc" id="calc-${u.id}"><span class="txt"></span><button class="btn main" data-act="save" data-u="${u.id}" disabled>שמירה וחישוב</button></div>
         ${last ? billBox(last) : ''}
-        ${last ? `<div class="row center" style="margin-top:6px"><button class="link" data-act="undo" data-id="${last.id}">מחיקת הקריאה האחרונה (אם הוזנה בטעות)</button></div>` : ''}
       </div>`;
     }
-    h += `<div class="row center"><button class="link" data-act="addUnit" data-b="${b.id}">+ הוספת דירה ב${esc(b.name)}</button></div>`;
+    h += `<div class="row center"><button class="link" data-act="addUnit" data-b="${b.id}">+ הוספת דירה</button></div>`;
   }
   $('#units').innerHTML = h;
 }
 function renderDue() {
   const open = S().bills.filter(b => !b.paid).sort((a, b) => a.date.localeCompare(b.date));
   $('#dueCnt').textContent = open.length;
-  if (!open.length) { $('#due').innerHTML = '<div class="empty">אין חובות פתוחים. כל הדיירים שילמו 🌸</div>'; return; }
+  if (!open.length) { $('#due').innerHTML = '<div class="empty">אין חובות פתוחים. כל הדיירים שילמו.</div>'; return; }
   const tot = open.reduce((s, b) => s + b.amount, 0);
-  $('#due').innerHTML = `<div class="sum">סה״כ פתוח לגבייה<br><b>${money(tot)} ₪</b><div class="meta">${open.length} חשבונות שעוד לא שולמו</div></div>` +
-    open.map(b => { const u = S().units.find(x => x.id === b.unit); return `<div class="card"><div class="name"><span class="apt">${u ? u.no : ''}</span>${esc(b.tenant)} <span class="meta">· ${esc(bld(b.b) ? bld(b.b).name : '')}</span></div>${billBox(b)}</div>`; }).join('');
+  $('#due').innerHTML = `<div class="sum">סה״כ פתוח לגבייה<b>${money(tot)} ₪</b>${open.length} חשבונות שעוד לא שולמו</div>` +
+    open.map(b => { const u = S().units.find(x => x.id === b.unit); return `<div class="card"><div class="who"><span class="apt">${u ? u.no : ''}</span><div><div class="name">${esc(b.tenant)}</div><div class="meta">${esc(bld(b.b) ? bld(b.b).name : '')}</div></div></div>${billBox(b, true)}</div>`; }).join('');
 }
 function renderHist() {
   const st = S(), g = {};
@@ -277,14 +275,15 @@ function renderHist() {
 /* ---------- הזנת קריאה ---------- */
 function readVals(id) { return [...document.querySelectorAll(`[data-in="${id}"]`)].map(i => i.value.replace(/[^\d.]/g, '')); }
 function preview(id) {
-  const u = S().units.find(x => x.id === id), raw = readVals(id), box = $('#calc-' + id), btn = document.querySelector(`[data-act=save][data-u="${id}"]`);
-  if (raw.some(v => v === '')) { box.className = 'calc'; btn.disabled = true; return; }
+  const u = S().units.find(x => x.id === id), raw = readVals(id), box = $('#calc-' + id), txt = box.querySelector('.txt'), btn = box.querySelector('[data-act=save]');
+  if (raw.every(v => v === '')) { box.className = 'calc'; btn.disabled = true; return; }
+  box.className = 'calc on';
+  if (raw.some(v => v === '')) { txt.textContent = 'צריך למלא את שני המונים'; btn.disabled = true; return; }
   const vals = raw.map(Number), c = calc(u, vals);
   const bad = vals.some((v, i) => v < c.prev.vals[i]);
-  box.className = 'calc on' + (bad ? ' bad' : '');
-  box.innerHTML = bad ? 'הקריאה קטנה מהקריאה הקודמת. כדאי לבדוק את המספר.' :
-    `צריכה: ${num(c.kwh)} קוט״ש · ${num(c.kwh)} × ${c.rate}${c.extra ? ' + ' + c.extra : ''} = ${num(c.exact)}<br>לתשלום: <b>${money(c.amount)} ₪</b>`;
-  btn.disabled = bad;
+  if (bad) { box.className = 'calc on bad'; txt.textContent = 'הקריאה קטנה מהקריאה הקודמת. כדאי לבדוק את המספר.'; btn.disabled = true; return; }
+  txt.innerHTML = `${num(c.kwh)} קוט״ש × ${c.rate}${c.extra ? ' + ' + c.extra : ''} = <b>${money(c.amount)} ₪</b>`;
+  btn.disabled = false;
 }
 function makeBill(u, vals, date, tenant, phone) {
   const c = calc(u, vals);
@@ -300,9 +299,10 @@ function saveReading(id) {
 }
 
 /* ---------- חלונות ---------- */
-function dialog(html, onOk) {
-  const f = $('#dlgBody'); f.innerHTML = html + `<div class="row"><button class="btn soft" value="cancel">ביטול</button><button class="btn main" value="ok" id="dlgOk">אישור</button></div>`;
+function dialog(html, onOk, noOk) {
+  const f = $('#dlgBody'); f.innerHTML = html + `<div class="row"><button class="btn soft" value="cancel">${noOk ? 'סגירה' : 'ביטול'}</button>${noOk ? '' : '<button class="btn main" value="ok" id="dlgOk">אישור</button>'}</div>`;
   const d = $('#dlg'); d.showModal();
+  if (noOk) return;
   $('#dlgOk').onclick = e => { e.preventDefault(); if (onOk(f) !== false) d.close(); };
 }
 function unitById(id) { return S().units.find(x => x.id === id); }
@@ -337,6 +337,22 @@ function swapTenant(id) {
     S().changes.push({ date, unit: u.id, where: bld(u.b).name + ' ' + u.no, oldName: u.name, oldPhone: u.phone, newName: name, newPhone: f.phone.value.trim() });
     u.name = name; u.phone = f.phone.value.trim();
     commit(); toast('הדייר הוחלף: ' + name);
+  });
+}
+function manage(id) {
+  const u = unitById(id);
+  dialog(`<h3>${esc(u.name)} · דירה ${u.no}</h3>
+    <button type="button" class="btn soft choice" data-act="edit" data-u="${u.id}">עדכון טלפון ונוסח התשלום</button>
+    <button type="button" class="btn soft choice" data-act="swap" data-u="${u.id}">החלפת דייר</button>
+    <div class="note" style="text-align:center;margin-top:10px">כרגע בהודעה: ${MSG[u.msg || 'bank']}</div>`, () => {}, true);
+}
+function editAmount(b) {
+  dialog(`<h3>עריכת הסכום · ${esc(b.tenant)}</h3>
+    <label>הסכום לתשלום (₪)<input name="amt" inputmode="decimal" value="${b.amount}"></label>
+    <div class="note">לפי החישוב יצא ${num(b.exact)} ₪. אחרי השמירה גם ההודעה בוואטסאפ תשתנה לסכום החדש.</div>`, f => {
+    const v = Number(String(f.amt.value).replace(/[^\d.]/g, ''));
+    if (!(v >= 0) || f.amt.value.trim() === '') { alert('צריך לכתוב סכום'); return false; }
+    b.amount = v; b.manual = Math.round(b.exact) !== v; commit(); toast('הסכום וההודעה עודכנו: ' + money(v) + ' ₪');
   });
 }
 function editPrev(id) {
@@ -378,8 +394,10 @@ document.addEventListener('click', async e => {
   else if (a === 'unpay') { if (confirm('לבטל את סימון התשלום של ' + bill.tenant + '?')) { bill.paid = ''; commit(); } }
   else if (a === 'copy') { const txt = msgText(bill); try { await navigator.clipboard.writeText(txt); } catch (x) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); } toast('ההודעה הועתקה'); }
   else if (a === 'undo') { if (confirm('למחוק את הקריאה של ' + fmtD(bill.date) + ' (' + money(bill.amount) + ' ₪) של ' + bill.tenant + '?')) { S().bills = S().bills.filter(b => b !== bill); commit(); toast('הקריאה נמחקה'); } }
-  else if (a === 'edit') editUnit(t.dataset.u);
-  else if (a === 'swap') swapTenant(t.dataset.u);
+  else if (a === 'manage') manage(t.dataset.u);
+  else if (a === 'amt') editAmount(bill);
+  else if (a === 'edit') { $('#dlg').close(); editUnit(t.dataset.u); }
+  else if (a === 'swap') { $('#dlg').close(); swapTenant(t.dataset.u); }
   else if (a === 'editPrev') editPrev(t.dataset.u);
   else if (a === 'addUnit') addUnit(t.dataset.b);
   else if (a === 'testOn') { test = JSON.parse(JSON.stringify(real)); render(); window.scrollTo(0, 0); toast('מצב ניסיון: שום דבר לא נשמר'); }
