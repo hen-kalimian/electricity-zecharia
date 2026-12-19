@@ -234,7 +234,7 @@ function renderUnits() {
           <div class="row" style="justify-content:flex-end"><button class="link" data-act="edit" data-u="${u.id}">פרטים</button><button class="link" data-act="swap" data-u="${u.id}">החלפת דייר</button></div></div>
         <div class="prev">קריאה קודמת: <b>${p.vals.map(num).join(' + ')}</b> <span class="meta">(${fmtD(p.date)}${u.meters > 1 ? ', ' + labels.map((l, i) => l + ' ' + num(p.vals[i])).join(', ') : ''})</span>
           ${isTest() ? `<button class="btn soft tiny" data-act="editPrev" data-u="${u.id}">✎ עריכה לניסיון</button>` : ''}</div>
-        <div class="inrow">${labels.map((l, i) => `<label>${u.meters > 1 ? 'מונה ' + esc(l) : 'הקריאה הנוכחית'}<input inputmode="numeric" pattern="[0-9]*" data-in="${u.id}" data-i="${i}" placeholder="${num(p.vals[i])}"></label>`).join('')}</div>
+        <div class="inrow">${labels.map((l, i) => `<label>${u.meters > 1 ? 'מונה ' + esc(l) : 'הקריאה הנוכחית'}<input inputmode="numeric" pattern="[0-9]*" data-in="${u.id}" data-i="${i}" placeholder="המספר שבמונה עכשיו"></label>`).join('')}</div>
         <div class="calc" id="calc-${u.id}"></div>
         <div class="save"><button class="btn main" data-act="save" data-u="${u.id}" disabled>שמירת הקריאה וחישוב</button></div>
         ${last ? billBox(last) : ''}
